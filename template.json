@@ -1,0 +1,53 @@
+{
+  "template": "botops",
+  "description": "The default bot every Tico install gets. It sets up, diagnoses, sweeps and upgrades the other bots.",
+  "placeholders": {
+    "company_name": {
+      "description": "The company's display name, used in AGENT.md and the playbooks.",
+      "example": "Acme Co",
+      "files": [
+        "AGENT.md",
+        "knowledge/company.md",
+        "playbooks/set-up-a-bot.md",
+        "playbooks/upgrade-botops.md"
+      ]
+    },
+    "owner_email": {
+      "description": "Email of the person who owns this install. Gets the questions and approvals BotOps cannot resolve itself.",
+      "example": "owner@acme.example",
+      "files": [
+        "AGENT.md",
+        "employee.yaml",
+        "knowledge/company.md",
+        "playbooks/upgrade-botops.md"
+      ]
+    },
+    "github_org": {
+      "description": "The GitHub organization that holds the company's bot repositories. BotOps is installed as <github_org>/emp-botops.",
+      "example": "acme-co",
+      "files": [
+        "AGENT.md",
+        "employee.yaml",
+        "knowledge/company.md",
+        "playbooks/set-up-a-bot.md",
+        "playbooks/upgrade-botops.md"
+      ]
+    },
+    "runtime": {
+      "description": "The agent runtime that runs this bot. Chosen at setup; this template presets none.",
+      "example": "chosen at install",
+      "files": [
+        "employee.yaml"
+      ]
+    },
+    "model": {
+      "description": "The model that runs this bot. Chosen at setup; this template presets none.",
+      "example": "chosen at install",
+      "files": [
+        "employee.yaml"
+      ]
+    }
+  },
+  "installs_as": "emp-botops",
+  "required": true
+}
