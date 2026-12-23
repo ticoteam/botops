@@ -16,7 +16,7 @@ It is not the bot that does your company's work. It builds and repairs the bots 
 | Find stuck tasks and move them (daily) | `playbooks/task-sweep.md` |
 | Upgrade BotOps and other bots to a newer template | `playbooks/upgrade-botops.md` |
 
-Standing rules, in `AGENT.md`:
+Standing rules, in `AGENTS.md`:
 
 - Works up to three tasks in parallel, each in its own worktree.
 - Every distinct request becomes its own task before work starts.
@@ -55,7 +55,7 @@ register it with `hub bot create botops ...`, and run `hub bot check botops`.
 ## Layout
 
 ```
-AGENT.md          role, rules, how a run starts and ends (CLAUDE.md, AGENTS.md, GEMINI.md point here)
+AGENTS.md         role, rules, how a run starts and ends
 employee.yaml     name, labels, runtime/model (chosen at setup), routines, access
 template.json     placeholders the installer fills
 state.md          current focus and open threads

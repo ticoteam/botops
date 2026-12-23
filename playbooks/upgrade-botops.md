@@ -33,7 +33,7 @@ Work on a branch, `upgrade-<date>`, in a separate worktree so a running bot is n
 ## 4. Check
     hub bot check <slug>
 
-Then read the merged `AGENT.md` once in full, as the bot will: no contradictions, no leftover
+Then read the merged `AGENTS.md` once in full, as the bot will: no contradictions, no leftover
 `{{...}}`, `## Owns` still specific to this company. For BotOps itself, confirm the two sweep
 routines still exist (`hub routine list --owner botops`).
 
