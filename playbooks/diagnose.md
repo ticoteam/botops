@@ -36,7 +36,7 @@ accept, declared credentials resolving, runtime available. A failing check expla
 - Whether the model or runtime actually used matches what was configured.
 
 ## 4. Read the instructions the run actually had
-Read `AGENT.md` and the named playbook as the bot did: in full, with no other context. Three patterns
+Read `AGENTS.md` and the named playbook as the bot did: in full, with no other context. Three patterns
 cover most of it:
 - a rule that says two things, and the bot followed the other one;
 - a dated exception stacked at the top that buries the current rule;

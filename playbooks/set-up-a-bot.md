@@ -25,7 +25,7 @@ bot's first routines. Read what it produced before changing anything; the templa
 point, not the answer. From here on a routine is changed with `hub routine set`.
 
 ## 3. Put the real instructions in
-If the task carries the owner's reviewed instructions, replace `AGENT.md` with them, keeping the
+If the task carries the owner's reviewed instructions, replace `AGENTS.md` with them, keeping the
 template's section order (`## Role`, `## Owns`, `## Never without approval`) and at least one real
 bullet under `## Owns`. If not, tailor the template to the onboarding answers. Three things must be
 true and specific: what the company does, what arrives where (the bot's input), and what never
@@ -45,7 +45,7 @@ name the variable on the task and say who supplies it.
 ## 5. Check it
     hub bot check <slug>
 
-Fix every failure: missing `state.md`, `AGENT.md` identical to the template, empty `## Owns`, a
+Fix every failure: missing `state.md`, `AGENTS.md` identical to the template, empty `## Owns`, a
 `name:` that is not the slug, a schedule that would be refused. A warning may stand if the note says
 what it is and why it is acceptable now.
 
