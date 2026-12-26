@@ -28,7 +28,7 @@ the end with a date; fold duplicates.
    to the next run's task. A CI timeout shorter than the server's wait will leave a stale lock;
    re-run the deploy for the current head once nothing is draining.
 
-6. **Bots with background workers need a wake-up.** Workers that cannot reach the hub will not wake
+6. **Bots with background workers need a wake-up.** Workers that cannot reach Tico will not wake
    the bot that started them; without a routine, its tasks sit "doing" forever. Give such a bot a
    routine that switches itself on while workers run and off when none are left.
 
@@ -47,7 +47,7 @@ the end with a date; fold duplicates.
 
 10. **Never render an empty state from a failed load.** A loader that returns null on any error made
     "No tasks" and "Nothing yet" appear for bots with history. Retry, then say it could not load. When
-    "it should be gone but is still listed" comes up, check the record with `hub sql` first; it is
+    "it should be gone but is still listed" comes up, check the record with `tico task list --all` or `tico bot status list` first; it is
     usually a stale page, not stale data.
 
 11. **Direct HTTP calls need a real User-Agent.** A CDN can reject a default library agent string

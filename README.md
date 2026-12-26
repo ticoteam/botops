@@ -1,75 +1,45 @@
-# botops
+# Agent Ops (`ticoteam/botops`)
 
-The default bot every [Tico](https://tico.team) install gets. BotOps operates the other bots: it sets
-up new ones from templates, works out why a run failed or got stuck, sweeps for crashed bots and
-stuck tasks on a schedule, upgrades bots to newer templates, and keeps bot repositories healthy.
+The default bot engineer included in every [Tico](https://tico.dev) install. Agent Ops builds,
+places, diagnoses, and maintains the rest of your company's AI employees in Git repositories.
 
-It is not the bot that does your company's work. It builds and repairs the bots that do.
+- **Source & server:** [ticoteam/tico](https://github.com/ticoteam/tico) (Apache 2.0)
+- **Docs:** [tico.dev/docs/bots](https://tico.dev/docs/bots)
 
-## What it does
+## What Agent Ops does
 
 | Job | Playbook |
-|---|---|
-| Set up a new bot from a template | `playbooks/set-up-a-bot.md` |
-| Diagnose a failed, stuck, or wrong run | `playbooks/diagnose.md` |
-| Find crashed bots and fix them (every 8 hours) | `playbooks/crash-sweep.md` |
-| Find stuck tasks and move them (daily) | `playbooks/task-sweep.md` |
-| Upgrade BotOps and other bots to a newer template | `playbooks/upgrade-botops.md` |
+| --- | --- |
+| Build a new bot from scratch | `playbooks/build-me-a-bot.md` |
+| Set up a bot's repository and go live | `playbooks/set-up-a-bot.md` |
+| Run a fleet health check | `playbooks/health-check.md` |
+| Diagnose a failed run | `playbooks/diagnose-a-failed-run.md` |
+| Change a bot's model or computer | `playbooks/change-model-or-computer.md` |
+| Connect a tool or share a credential | `playbooks/connect-a-tool.md`, `playbooks/share-a-credential.md` |
+| Set up mail or turn on sending | `playbooks/set-up-mail-for-a-bot.md`, `playbooks/turn-on-sending.md` |
 
-Standing rules, in `AGENTS.md`:
+## Repository layout
 
-- Works up to three tasks in parallel, each in its own worktree.
-- Every distinct request becomes its own task before work starts.
-- Never merges a pull request on its own unless the company has enabled it (a line in
-  `memory/decisions.md`).
-- Asks the owner before anything irreversible: deleting, force-pushing, archiving, publishing,
-  spending, changing permissions, activating a bot or turning on sending.
-- Never reads, copies, or rotates a credential value.
-
-## How Tico installs it
-
-Every Tico install creates BotOps in your own GitHub organization from this template:
-
-1. The installer copies this repository to `<your-org>/emp-botops` (a template copy, not a fork, so
-   your history is your own).
-2. It fills the placeholders declared in `template.json`: company name, owner email, GitHub
-   organization, and the runtime and model you chose at setup. `employee.yaml` leaves runtime and
-   model as `chosen at setup` in this template; nothing is preset.
-3. It registers the bot with the hub, seeds the two sweep routines from `employee.yaml`, and runs
-   the readiness check.
-
-To install by hand, create the repository from this template, replace the `{{...}}` placeholders,
-register it with `hub bot create botops ...`, and run `hub bot check botops`.
-
-## Customize
-
-- **Schedules:** edit the `schedules:` block before install (or `hub routine set` afterwards). Set
-  the timezone to yours.
-- **Merging:** to let BotOps merge its own tested pull requests, record who decided it and for which
-  repositories in `memory/decisions.md`. Without that line it always asks.
-- **Access:** declare the services it needs under `access:` in `employee.yaml` (for example GitHub, with the
-  narrowest `can:` list). Declaring access does not create it; the operator supplies credentials.
-- **Playbooks:** these are plain markdown. Tighten them to your fleet as you learn. Put lessons in
-  `memory/learnings.md` and facts about your bots in `knowledge/`.
-
-## Layout
-
-```
-AGENTS.md         role, rules, how a run starts and ends
-employee.yaml     name, labels, runtime/model (chosen at setup), routines, access
-template.json     placeholders the installer fills
-state.md          current focus and open threads
-knowledge/        what this install knows about its fleet
-memory/           learnings.md (how to do the job), decisions.md (dated decisions)
-playbooks/        one checklist per kind of work
-software/         small scripts BotOps writes for itself
+```text
+AGENTS.md         operating instructions, approval rules, and run lifecycle
+bot.yaml          slug, display name, labels, read access, and declared tools
+knowledge/        company context, fleet notes, and recurring checks
+memory/           durable decisions and lessons learned
+playbooks/        step-by-step procedures and `tico` CLI reference
+skills/           reusable skills (instructions, verification, wake-ups)
+reports/          published reports and audit outputs
+software/         small scripts and checks Agent Ops maintains for itself
 ```
 
-## Contributing
+## Using this repository
 
-Lessons that are true for every Tico install belong here. Open a pull request that adds a learning to
-`memory/learnings.md` or tightens a playbook. Keep contributions generic: no company names,
-people, domains, account ids, or credentials. Use fictional Acme examples.
+Every Tico install sets up Agent Ops automatically as `<your-org>/bot-agent-ops` from Tico's
+built-in catalog (`templates/catalog/agent-ops/`). You can also inspect or adapt this repository
+directly as a reference, and verify any bot repository with:
+
+```bash
+tico bot check agent-ops
+```
 
 ## License
 

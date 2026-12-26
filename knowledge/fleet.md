@@ -1,7 +1,5 @@
 # Fleet
 
-One section per bot: slug, what it is for, the template it came from, its owner, what is still
-unfinished, and the failures it has had with their causes. Empty at install. BotOps adds a section
-whenever it sets a bot up or diagnoses one.
-
-## Sources
+One short section per bot: repository (`bot-<slug>`), computer, declared tools, routines, and
+recurring failure modes with their causes. Updated whenever Agent Ops adds, moves, or repairs a
+bot.

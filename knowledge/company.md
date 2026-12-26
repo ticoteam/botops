@@ -1,12 +1,5 @@
-# {{company_name}}
+# Company
 
-Written by the Tico installer from the onboarding answers. BotOps corrects it in the same run when
-a run proves it wrong, and says so on the task.
-
-- What the company does: (filled at install)
-- Owner: {{owner_email}}
-- GitHub organization for bot repositories: {{github_org}}
-- What must never happen without a person: (filled at install)
-
-## Sources
-- Onboarding answers, at install.
+Describe what your company does, where work arrives, and which rules every bot must follow.
+Agent Ops reads this at the start of every session and copies the relevant rules into every new
+bot it sets up.
